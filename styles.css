@@ -1,0 +1,72 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Fresh Files – styles.css
+   All colors are driven by CSS variables set at runtime by the plugin,
+   so the user's color-picker choices take effect immediately.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Default variable values (plugin overrides these on body) */
+body {
+  --fresh-file-color: #f0a500;
+  --fresh-folder-color: #e05c00;
+  --fresh-stripe-color: #f0a500;
+  --fresh-dot-size: 7px;
+  --fresh-stripe-width: 3px;
+}
+
+/* ── Fresh file: colored filename text ───────────────────────────────────── */
+.nav-file-title.fresh-files--fresh-file .nav-file-title-content {
+  color: var(--fresh-file-color);
+  font-weight: 600;
+}
+
+/* ── Fresh folder: colored folder name text ──────────────────────────────── */
+.nav-folder-title.fresh-files--fresh-folder .nav-folder-title-content {
+  color: var(--fresh-folder-color);
+  font-weight: 700;
+}
+
+/* ── Left-border stripe ──────────────────────────────────────────────────── */
+.nav-file-title.fresh-files--stripe,
+.nav-folder-title.fresh-files--stripe {
+  border-left: var(--fresh-stripe-width) solid var(--fresh-stripe-color);
+  padding-left: calc(var(--size-4-2) - var(--fresh-stripe-width));
+  border-radius: 0 4px 4px 0;
+}
+
+/* ── Dot badge ───────────────────────────────────────────────────────────── */
+.fresh-files--dot {
+  display: inline-block;
+  width: var(--fresh-dot-size);
+  height: var(--fresh-dot-size);
+  border-radius: 50%;
+  background-color: var(--fresh-stripe-color);
+  margin-right: 5px;
+  flex-shrink: 0;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+/* Keep the nav titles flex so the dot sits nicely */
+.nav-file-title.fresh-files--fresh-file,
+.nav-folder-title.fresh-files--fresh-folder {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Subtle glow on hover for fresh items ────────────────────────────────── */
+.nav-file-title.fresh-files--fresh-file:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--fresh-file-color) 12%,
+    transparent
+  );
+}
+
+.nav-folder-title.fresh-files--fresh-folder:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--fresh-folder-color) 12%,
+    transparent
+  );
+}
